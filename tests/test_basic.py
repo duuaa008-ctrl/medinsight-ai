@@ -97,5 +97,6 @@ def test_llm_failure_falls_back_without_showing_error(monkeypatch):
 
     monkeypatch.setattr(summarize, "llm_summary", fail)
     result = summarize.summarize_paper(paper, use_llm=True)
-    assert "Cancer is a major disease." in result
+    assert result.startswith(extractive_summary(paper.abstract))
+    assert "AI summary unavailable" in result
     assert "private detail" not in result
